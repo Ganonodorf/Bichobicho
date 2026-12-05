@@ -4,10 +4,10 @@
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="3_fxdnp"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="4_xudfu"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="5_a2n8r"]
-[ext_resource type="Script" uid="uid://b6yubwjialrna" path="res://Level/raycast_car.gd" id="6_1vdju"]
+[ext_resource type="Script" uid="uid://b6yubwjialrna" path="res://Coches/raycast_car.gd" id="6_1vdju"]
 [ext_resource type="Curve" uid="uid://qhtlajt212gl" path="res://Coches/acceleration_curve.tres" id="7_5evay"]
 [ext_resource type="PackedScene" uid="uid://cm6d33iv7xve5" path="res://Coches/3DModels/Carmen.blend" id="8_faahh"]
-[ext_resource type="Script" uid="uid://dtad64phd0x5s" path="res://Level/raycast_wheel.gd" id="9_jiqmt"]
+[ext_resource type="Script" uid="uid://dtad64phd0x5s" path="res://Coches/raycast_wheel.gd" id="9_jiqmt"]
 [ext_resource type="Curve" uid="uid://de4yjlq12jwsx" path="res://Coches/grip_curve.tres" id="10_y6r66"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_f4tas"]
