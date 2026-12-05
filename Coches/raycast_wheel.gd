@@ -90,6 +90,38 @@ func apply_suspension_force():
 	
 	get_parent().apply_force(force_vector, force_position_offset)
 
+func rotate_wheel(linear_velocity: Vector3, delta_time: float):
+	var forward_direction = -global_basis.z
+	var car_velocity = forward_direction.dot(linear_velocity)
+	mesh.rotate_x((-car_velocity * delta_time) / wheel_radius)
+
+func calculate_wheel_acceleration(linear_velocity: Vector3, acceleration: float,
+motor_input: int, max_speed: float, acceleration_curve: Curve) -> LocalForce:
+	if(!is_colliding()):
+		return LocalForce.new()
+	
+	var forward_direction = -global_basis.z
+	var car_velocity = forward_direction.dot(linear_velocity)
+	var force_apply_point = mesh.global_position
+	
+	if(is_motor and motor_input):
+		var speed_ratio = car_velocity / max_speed
+		var acceleration_curve_ratio = acceleration_curve.sample_baked(speed_ratio)
+		var force_vector = forward_direction * acceleration * motor_input * acceleration_curve_ratio
+		var projected_force_vector: Vector3 = (force_vector - get_collision_normal() * force_vector.dot(get_collision_normal()))
+		
+		if(use_projected_vector):
+			return LocalForce.new(projected_force_vector, force_apply_point)
+		else:
+			return LocalForce.new(force_vector, force_apply_point)
+	
+	#Para que desacelere él
+	elif(abs(car_velocity) > motor_deceleration_threshold and !motor_input):
+		var drag_force_vector = global_basis.z * deceleration * signf(car_velocity)
+		return LocalForce.new(drag_force_vector, force_apply_point)
+	
+	return LocalForce.new()
+
 func apply_wheel_acceleration(acceleration: float, motor_input: int, max_speed: float, acceleration_curve: Curve):
 	var forward_direction = -global_basis.z
 	var car_velocity = forward_direction.dot(get_parent().linear_velocity)
