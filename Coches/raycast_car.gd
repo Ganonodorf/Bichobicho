@@ -39,7 +39,6 @@ func _ready() -> void:
 	wheels.append($WheelFrontRight)
 	wheels.append($WheelRearLeft)
 	wheels.append($WheelRearRight)
-	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
 	Bichobicho.game_state_changed.connect(_on_game_state_changed)
 

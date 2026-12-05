@@ -10,6 +10,7 @@ var _spawnpoints: Dictionary = {}
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	current_scene = get_tree().root.get_child(-1)
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("release_camera"):
