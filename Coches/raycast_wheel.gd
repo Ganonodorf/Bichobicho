@@ -161,7 +161,7 @@ func update_steering_rotation(delta: float, turn_input: float):
 	else:
 		rotation.y = move_toward(rotation.y, 0, tire_turn_speed * delta)
 
-func update_skid_mark(skid_mark: GPUParticles3D):
+func update_skid_mark(skid_mark: GPUParticles3D, car_global_basis_z: Vector3):
 	if(!is_colliding() && skid_mark.emitting):
 		skid_mark.emitting = false
 		return
@@ -172,7 +172,7 @@ func update_skid_mark(skid_mark: GPUParticles3D):
 		skid_mark.emitting = true
 	
 	skid_mark.global_position = get_collision_point() + Vector3.UP * skid_mark_floor_offset
-	skid_mark.look_at(skid_mark.global_position + get_parent().global_basis.z)
+	skid_mark.look_at(skid_mark.global_position + car_global_basis_z)
 
 func calculate_wheel_traction(hand_brake: bool, wheel_number: int, tire_velocity: Vector3,
 skid_mark: GPUParticles3D, car_weight: float) -> LocalForce:

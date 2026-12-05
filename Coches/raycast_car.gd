@@ -61,7 +61,7 @@ func _physics_process(delta: float) -> void:
 		
 		wheels[i].rotate_wheel(linear_velocity, delta)
 		
-		wheels[i].update_skid_mark(skid_marks[i])
+		wheels[i].update_skid_mark(skid_marks[i], global_basis.z)
 		
 		if(wheels[i].is_colliding()):
 			var world_velocity = _get_point_velocity(wheels[i].get_collision_point())
