@@ -8,11 +8,11 @@
 [ext_resource type="Curve" uid="uid://gtnk6gbuwgi" path="res://Coches/grip_curve_back.tres" id="6_a6ybp"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7qvid"]
-size = Vector3(2.8410645, 1.2781372, 5.693062)
+size = Vector3(1.5278931, 0.7175112, 3.3761046)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_7qvid"]
-top_radius = 0.45
-bottom_radius = 0.45
+top_radius = 0.3
+bottom_radius = 0.3
 height = 0.1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jl04g"]
@@ -52,46 +52,58 @@ shape = SubResource("BoxShape3D_7qvid")
 transform = Transform3D(-0.99999994, 0, -8.742277e-08, 0, 1, 0, 8.742277e-08, 0, -0.99999994, 0, 0, 0)
 
 [node name="WheelFrontRight" type="RayCast3D" parent="." unique_id=181591711]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6308062, -0.13029766, -1.5886459)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95409036, -0.07388112, -0.9638331)
+target_position = Vector3(0, -0.6, 0)
 script = ExtResource("4_b7mpq")
+suspension_rest_distance = 0.3
+wheel_radius = 0.3
 is_motor = true
 is_steer = true
 grip_curve = ExtResource("5_3gvc7")
 
 [node name="Wheel" type="MeshInstance3D" parent="WheelFrontRight" unique_id=661078150]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, -0.5, 0)
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, -0.3, 0)
 mesh = SubResource("CylinderMesh_7qvid")
 surface_material_override/0 = SubResource("StandardMaterial3D_jl04g")
 
 [node name="WheelFrontLeft" type="RayCast3D" parent="." unique_id=149364288]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.631, -0.13, -1.589)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.954, -0.07383343, -0.964)
+target_position = Vector3(0, -0.6, 0)
 script = ExtResource("4_b7mpq")
+suspension_rest_distance = 0.3
+wheel_radius = 0.3
 is_motor = true
 is_steer = true
 grip_curve = ExtResource("5_3gvc7")
 
 [node name="Wheel" type="MeshInstance3D" parent="WheelFrontLeft" unique_id=711834315]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, -0.5, 0)
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -7.0453425e-09, -0.3, 0)
 mesh = SubResource("CylinderMesh_7qvid")
 surface_material_override/0 = SubResource("StandardMaterial3D_jl04g")
 
 [node name="WheelRearLeft" type="RayCast3D" parent="." unique_id=1122082631]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6308062, -0.13029766, 1.7197194)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95409036, -0.07388112, 1.039213)
+target_position = Vector3(0, -0.6, 0)
 script = ExtResource("4_b7mpq")
+suspension_rest_distance = 0.3
+wheel_radius = 0.3
 grip_curve = ExtResource("6_a6ybp")
 
 [node name="Wheel" type="MeshInstance3D" parent="WheelRearLeft" unique_id=506335283]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, -0.5, 0)
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -7.0453425e-09, -0.3, 0)
 mesh = SubResource("CylinderMesh_7qvid")
 surface_material_override/0 = SubResource("StandardMaterial3D_jl04g")
 
 [node name="WheelRearRight" type="RayCast3D" parent="." unique_id=1381443889]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.631, -0.13, 1.72)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.954, -0.07383343, 1.039)
+target_position = Vector3(0, -0.6, 0)
 script = ExtResource("4_b7mpq")
+suspension_rest_distance = 0.3
+wheel_radius = 0.3
 grip_curve = ExtResource("6_a6ybp")
 
 [node name="Wheel" type="MeshInstance3D" parent="WheelRearRight" unique_id=2081866069]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, -0.5, 0)
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -7.0453425e-09, -0.3, 0)
 mesh = SubResource("CylinderMesh_7qvid")
 surface_material_override/0 = SubResource("StandardMaterial3D_jl04g")
 
