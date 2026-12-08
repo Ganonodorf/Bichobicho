@@ -63,7 +63,7 @@ func _physics_process(delta: float) -> void:
 		_wheels[i].update_skid_mark(skid_marks[i], global_basis.z)
 		
 		if(_wheels[i].is_colliding()):
-			_apply_wheel_forces(_wheels[i])
+			_apply_wheel_forces(_wheels[i], delta)
 	
 	_update_center_of_mass(is_grounded)
 	
@@ -94,10 +94,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_released(brake):
 		_hand_brake = false
 
-func _apply_wheel_forces(wheel :RaycastWheel):
+func _apply_wheel_forces(wheel: RaycastWheel, delta: float):
 	var tire_velocity = _get_point_velocity(wheel.get_wheel_mesh().global_position)
 	
-	var suspension_local_force = wheel.calculate_suspension_force(tire_velocity)
+	var suspension_local_force = wheel.calculate_suspension_force(tire_velocity, delta)
 	var suspension_global_force_position = suspension_local_force.get_position() - global_position
 	apply_force(suspension_local_force.get_force(), suspension_global_force_position)
 	

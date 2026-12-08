@@ -7,7 +7,8 @@
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_64ub7"]
 [ext_resource type="Script" uid="uid://dtad64phd0x5s" path="res://Coches/raycast_wheel.gd" id="4_jl04g"]
 [ext_resource type="Curve" uid="uid://qhtlajt212gl" path="res://Coches/acceleration_curve.tres" id="4_lwg23"]
-[ext_resource type="Curve" uid="uid://de4yjlq12jwsx" path="res://Coches/grip_curve.tres" id="6_lwg23"]
+[ext_resource type="Curve" uid="uid://cy8gnjq4y0a3e" path="res://Coches/grip_curve_front.tres" id="8_s6sym"]
+[ext_resource type="Curve" uid="uid://gtnk6gbuwgi" path="res://Coches/grip_curve_back.tres" id="9_lsxe8"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_13e5b"]
 sky_top_color = Color(0.13274401, 0.21865496, 0.27486518, 1)
@@ -99,6 +100,7 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 [node name="Coche" type="RigidBody3D" parent="." unique_id=570806792 node_paths=PackedStringArray("skid_marks")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.993, 0)
 mass = 50.0
+linear_damp_mode = 1
 script = ExtResource("1_5pykn")
 acceleration_curve = ExtResource("4_lwg23")
 max_speed = 35.0
@@ -116,7 +118,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6308062, -0.13029766, -1.58
 script = ExtResource("4_jl04g")
 is_motor = true
 is_steer = true
-grip_curve = ExtResource("6_lwg23")
+grip_curve = ExtResource("8_s6sym")
 
 [node name="Wheel" type="MeshInstance3D" parent="Coche/WheelFrontRight" unique_id=209535049]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, -0.5, 0)
@@ -128,7 +130,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.631, -0.13, -1.589)
 script = ExtResource("4_jl04g")
 is_motor = true
 is_steer = true
-grip_curve = ExtResource("6_lwg23")
+grip_curve = ExtResource("8_s6sym")
 
 [node name="Wheel" type="MeshInstance3D" parent="Coche/WheelFrontLeft" unique_id=148108935]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, -0.5, 0)
@@ -138,7 +140,7 @@ surface_material_override/0 = SubResource("StandardMaterial3D_jl04g")
 [node name="WheelRearLeft" type="RayCast3D" parent="Coche" unique_id=1281870349]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6308062, -0.13029766, 1.7197194)
 script = ExtResource("4_jl04g")
-grip_curve = ExtResource("6_lwg23")
+grip_curve = ExtResource("9_lsxe8")
 
 [node name="Wheel" type="MeshInstance3D" parent="Coche/WheelRearLeft" unique_id=1138895717]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, -0.5, 0)
@@ -148,7 +150,7 @@ surface_material_override/0 = SubResource("StandardMaterial3D_jl04g")
 [node name="WheelRearRight" type="RayCast3D" parent="Coche" unique_id=1451279332]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.631, -0.13, 1.72)
 script = ExtResource("4_jl04g")
-grip_curve = ExtResource("6_lwg23")
+grip_curve = ExtResource("9_lsxe8")
 
 [node name="Wheel" type="MeshInstance3D" parent="Coche/WheelRearRight" unique_id=1261960851]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, -0.5, 0)
@@ -283,3 +285,13 @@ size = Vector3(11.833862, 0.1932373, 11.6796875)
 transform = Transform3D(-0.2523396, 0.88140804, -0.39930516, 0.96763897, 0.22985241, -0.10413024, 4.317614e-09, -0.41265935, -0.91088545, -43.48893, -0.3846588, 28.550858)
 use_collision = true
 size = Vector3(11.833862, 0.1932373, 11.6796875)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=806971528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68701124, 0.27282786, -6.829728)
+use_collision = true
+size = Vector3(13.462769, 1, 1)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=1036735917]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68701124, 0.27282786, -8.313943)
+use_collision = true
+size = Vector3(13.462769, 1, 0.28466797)

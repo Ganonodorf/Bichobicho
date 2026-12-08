@@ -5,6 +5,7 @@ class_name RaycastWheel
 @export var spring_strength: float = 5000.0
 @export var spring_damping: float = 200.0
 @export var suspension_rest_distance: float = 0.5
+@export var suspension_mesh_speed: float = 5
 
 @export_group("Forces towards ground")
 @export var over_extend: float = 0.2
@@ -45,15 +46,14 @@ func _ready() -> void:
 	
 	target_position.y = -(suspension_rest_distance + wheel_radius + over_extend)
 
-func calculate_suspension_force(tire_velocity: Vector3) -> LocalForce:
+func calculate_suspension_force(tire_velocity: Vector3, delta: float) -> LocalForce:
 	if(!is_colliding()):
 		return LocalForce.new()
 	
-	var collision_point = get_collision_point()
-	var spring_length = global_position.distance_to(collision_point) - wheel_radius
+	var spring_length = maxf(0.0, global_position.distance_to(get_collision_point()) - wheel_radius)
 	var offset = suspension_rest_distance - spring_length
 	
-	_mesh.position.y = -spring_length
+	_mesh.position.y = move_toward(_mesh.position.y, -spring_length, suspension_mesh_speed * delta)
 	
 	var spring_force = spring_strength * offset
 	var spring_direction_up = global_basis.y
