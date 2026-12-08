@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://bvl5kl4n0ckno"]
+
+[ext_resource type="Script" uid="uid://b6yubwjialrna" path="res://Coches/raycast_car.gd" id="1_40w23"]
+[ext_resource type="Curve" uid="uid://qhtlajt212gl" path="res://Coches/acceleration_curve.tres" id="2_eu0gh"]
+[ext_resource type="PackedScene" uid="uid://cm6d33iv7xve5" path="res://Coches/3DModels/Carmen.blend" id="3_d250w"]
+[ext_resource type="Script" uid="uid://dtad64phd0x5s" path="res://Coches/raycast_wheel.gd" id="4_b7mpq"]
+[ext_resource type="Curve" uid="uid://cy8gnjq4y0a3e" path="res://Coches/grip_curve_front.tres" id="5_3gvc7"]
+[ext_resource type="Curve" uid="uid://gtnk6gbuwgi" path="res://Coches/grip_curve_back.tres" id="6_a6ybp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7qvid"]
+size = Vector3(2.8410645, 1.2781372, 5.693062)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7qvid"]
+top_radius = 0.45
+bottom_radius = 0.45
+height = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jl04g"]
+albedo_color = Color(0.25565878, 0.25565878, 0.25565878, 1)
+
+[sub_resource type="Gradient" id="Gradient_plwxe"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0.3764706)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_plwxe"]
+gradient = SubResource("Gradient_plwxe")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_lsxe8"]
+gravity = Vector3(0, 0, 0)
+color_ramp = SubResource("GradientTexture1D_plwxe")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s6sym"]
+transparency = 1
+vertex_color_use_as_albedo = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_yyskt"]
+material = SubResource("StandardMaterial3D_s6sym")
+size = Vector2(0.6, 1)
+orientation = 1
+
+[node name="Coche" type="RigidBody3D" unique_id=990580050 node_paths=PackedStringArray("skid_marks")]
+mass = 50.0
+linear_damp_mode = 1
+script = ExtResource("1_40w23")
+acceleration_curve = ExtResource("2_eu0gh")
+max_speed = 35.0
+skid_marks = [NodePath("SkidMarks/GPUParticles3D"), NodePath("SkidMarks/GPUParticles3D2"), NodePath("SkidMarks/GPUParticles3D3"), NodePath("SkidMarks/GPUParticles3D4")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1766554194]
+shape = SubResource("BoxShape3D_7qvid")
+
+[node name="Carmen" parent="." unique_id=1186002387 instance=ExtResource("3_d250w")]
+transform = Transform3D(-0.99999994, 0, -8.742277e-08, 0, 1, 0, 8.742277e-08, 0, -0.99999994, 0, 0, 0)
+
+[node name="WheelFrontRight" type="RayCast3D" parent="." unique_id=181591711]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6308062, -0.13029766, -1.5886459)
+script = ExtResource("4_b7mpq")
+is_motor = true
+is_steer = true
+grip_curve = ExtResource("5_3gvc7")
+
+[node name="Wheel" type="MeshInstance3D" parent="WheelFrontRight" unique_id=661078150]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("CylinderMesh_7qvid")
+surface_material_override/0 = SubResource("StandardMaterial3D_jl04g")
+
+[node name="WheelFrontLeft" type="RayCast3D" parent="." unique_id=149364288]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.631, -0.13, -1.589)
+script = ExtResource("4_b7mpq")
+is_motor = true
+is_steer = true
+grip_curve = ExtResource("5_3gvc7")
+
+[node name="Wheel" type="MeshInstance3D" parent="WheelFrontLeft" unique_id=711834315]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("CylinderMesh_7qvid")
+surface_material_override/0 = SubResource("StandardMaterial3D_jl04g")
+
+[node name="WheelRearLeft" type="RayCast3D" parent="." unique_id=1122082631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6308062, -0.13029766, 1.7197194)
+script = ExtResource("4_b7mpq")
+grip_curve = ExtResource("6_a6ybp")
+
+[node name="Wheel" type="MeshInstance3D" parent="WheelRearLeft" unique_id=506335283]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("CylinderMesh_7qvid")
+surface_material_override/0 = SubResource("StandardMaterial3D_jl04g")
+
+[node name="WheelRearRight" type="RayCast3D" parent="." unique_id=1381443889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.631, -0.13, 1.72)
+script = ExtResource("4_b7mpq")
+grip_curve = ExtResource("6_a6ybp")
+
+[node name="Wheel" type="MeshInstance3D" parent="WheelRearRight" unique_id=2081866069]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("CylinderMesh_7qvid")
+surface_material_override/0 = SubResource("StandardMaterial3D_jl04g")
+
+[node name="SkidMarks" type="Node3D" parent="." unique_id=2081018157]
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="SkidMarks" unique_id=32217194]
+emitting = false
+amount = 100
+lifetime = 1.5
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_lsxe8")
+draw_pass_1 = SubResource("QuadMesh_yyskt")
+
+[node name="GPUParticles3D2" type="GPUParticles3D" parent="SkidMarks" unique_id=340543957]
+emitting = false
+amount = 100
+lifetime = 1.5
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_lsxe8")
+draw_pass_1 = SubResource("QuadMesh_yyskt")
+
+[node name="GPUParticles3D3" type="GPUParticles3D" parent="SkidMarks" unique_id=1828541108]
+emitting = false
+amount = 100
+lifetime = 1.5
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_lsxe8")
+draw_pass_1 = SubResource("QuadMesh_yyskt")
+
+[node name="GPUParticles3D4" type="GPUParticles3D" parent="SkidMarks" unique_id=1822506477]
+emitting = false
+amount = 100
+lifetime = 1.5
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_lsxe8")
+draw_pass_1 = SubResource("QuadMesh_yyskt")
