@@ -12,7 +12,7 @@ class_name RaycastWheel
 @export_group("Wheel data")
 @export var wheel_radius: float = 0.45
 @export var is_motor: bool = false
-@export var steering: bool = false
+@export var is_steer: bool = false
 @export var tire_turn_speed: float = 2.0
 @export var tire_max_turn_degrees: float = 25.0
 
@@ -42,36 +42,31 @@ func _ready() -> void:
 	_mesh = $Wheel
 	_gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 	_current_x_traction = not_hand_brake_x_traction
+	
+	target_position.y = -(suspension_rest_distance + wheel_radius + over_extend)
 
-func calculate_suspension_force(world_velocity: Vector3) -> LocalForce:
+func calculate_suspension_force(tire_velocity: Vector3) -> LocalForce:
 	if(!is_colliding()):
 		return LocalForce.new()
 	
-	target_position.y = -(suspension_rest_distance + wheel_radius + over_extend)
-	
 	var collision_point = get_collision_point()
-	var spring_direction_up = global_transform.basis.y
 	var spring_length = global_position.distance_to(collision_point) - wheel_radius
 	var offset = suspension_rest_distance - spring_length
 	
 	_mesh.position.y = -spring_length
 	
 	var spring_force = spring_strength * offset
-	
-	var relative_velocity = spring_direction_up.dot(world_velocity)
+	var spring_direction_up = global_basis.y
+	var relative_velocity = spring_direction_up.dot(tire_velocity)
 	var spring_damping_force = spring_damping * relative_velocity
 	
-	var force_vector = (spring_force - spring_damping_force) * get_collision_normal()
+	var suspension_force = (spring_force - spring_damping_force) * get_collision_normal()
 	
-	var force_apply_point = _mesh.global_position
-	
-	return LocalForce.new(force_vector, force_apply_point)
+	return LocalForce.new(suspension_force, _mesh.global_position)
 
 func apply_suspension_force():
 	if(!is_colliding()):
 		return
-	
-	target_position.y = -(suspension_rest_distance + wheel_radius + over_extend)
 	
 	var collision_point = get_collision_point()
 	var spring_direction_up = global_transform.basis.y
@@ -105,23 +100,22 @@ motor_input: int, max_speed: float, acceleration_curve: Curve) -> LocalForce:
 	
 	var forward_direction = -global_basis.z
 	var car_velocity = forward_direction.dot(linear_velocity)
-	var force_apply_point = _mesh.global_position
 	
 	if(is_motor and motor_input):
 		var speed_ratio = car_velocity / max_speed
 		var acceleration_curve_ratio = acceleration_curve.sample_baked(speed_ratio)
-		var force_vector = forward_direction * acceleration * motor_input * acceleration_curve_ratio
-		var projected_force_vector: Vector3 = (force_vector - get_collision_normal() * force_vector.dot(get_collision_normal()))
+		var acceleration_force = forward_direction * acceleration * motor_input * acceleration_curve_ratio
 		
 		if(use_projected_vector):
-			return LocalForce.new(projected_force_vector, force_apply_point)
+			var projected_force_vector: Vector3 = (acceleration_force - get_collision_normal() * acceleration_force.dot(get_collision_normal()))
+			return LocalForce.new(projected_force_vector, _mesh.global_position)
 		else:
-			return LocalForce.new(force_vector, force_apply_point)
+			return LocalForce.new(acceleration_force, _mesh.global_position)
 	
 	#Para que desacelere él
 	elif(abs(car_velocity) > motor_deceleration_threshold and !motor_input):
 		var drag_force_vector = global_basis.z * deceleration * signf(car_velocity)
-		return LocalForce.new(drag_force_vector, force_apply_point)
+		return LocalForce.new(drag_force_vector, _mesh.global_position)
 	
 	return LocalForce.new()
 
@@ -174,9 +168,9 @@ func update_skid_mark(skid_mark: GPUParticles3D, car_global_basis_z: Vector3):
 	skid_mark.global_position = get_collision_point() + Vector3.UP * _skid_mark_floor_offset
 	skid_mark.look_at(skid_mark.global_position + car_global_basis_z)
 
-func calculate_wheel_traction(hand_brake: bool, wheel_number: int, tire_velocity: Vector3,
-skid_mark: GPUParticles3D, car_weight: float) -> LocalForce:
+func calculate_wheel_traction(hand_brake: bool, wheel_number: int, tire_velocity: Vector3, wheel_weight: float) -> LocalForce:
 	var steer_side_direction = global_basis.x
+	var forward_direction = -global_basis.z
 	var steering_x_velocity = steer_side_direction.dot(tire_velocity)
 	
 	var grip_factor = absf(steering_x_velocity/tire_velocity.length())
@@ -191,10 +185,10 @@ skid_mark: GPUParticles3D, car_weight: float) -> LocalForce:
 	elif _is_slipping:
 		x_traction = not_hand_brake_x_traction
 	
-	var x_force = -steer_side_direction * steering_x_velocity * x_traction * (car_weight / wheel_number)
+	var x_force = -steer_side_direction * steering_x_velocity * x_traction * wheel_weight
 	
-	var local_forward_velocity = -global_basis.z.dot(tire_velocity)
-	var z_force = get_parent().global_basis.z * local_forward_velocity * z_traction * (car_weight/wheel_number)
+	var local_forward_velocity = forward_direction.dot(tire_velocity)
+	var z_force = global_basis.z * local_forward_velocity * z_traction * wheel_weight
 	
 	return LocalForce.new(x_force + z_force, _mesh.global_position)
 
@@ -240,7 +234,7 @@ func _get_point_velocity(point: Vector3) -> Vector3:
 	return get_parent().linear_velocity + get_parent().angular_velocity.cross(point - get_parent().global_position)
 
 func is_steering() -> bool:
-	return steering
+	return is_steer
 
 func get_wheel_mesh() -> Node3D:
 	return _mesh

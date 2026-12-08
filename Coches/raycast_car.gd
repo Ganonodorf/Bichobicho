@@ -64,8 +64,9 @@ func _physics_process(delta: float) -> void:
 		_wheels[i].update_skid_mark(skid_marks[i], global_basis.z)
 		
 		if(_wheels[i].is_colliding()):
-			var world_velocity = _get_point_velocity(_wheels[i].get_collision_point())
-			var suspension_local_force = _wheels[i].calculate_suspension_force(world_velocity)
+			var tire_velocity = _get_point_velocity(_wheels[i].get_wheel_mesh().global_position)
+			
+			var suspension_local_force = _wheels[i].calculate_suspension_force(tire_velocity)
 			var suspension_global_force_position = suspension_local_force.get_position() - global_position
 			apply_force(suspension_local_force.get_force(), suspension_global_force_position)
 			
@@ -75,13 +76,11 @@ func _physics_process(delta: float) -> void:
 			apply_force(acceleration_local_force.get_force(), acceleration_local_force_position)
 			
 			
-			var tire_velocity = _get_point_velocity(_wheels[i].get_wheel_mesh().global_position)
-			var traction_local_force = _wheels[i].calculate_wheel_traction(_hand_brake, _wheel_number(), tire_velocity,
-			skid_marks[i], _car_weight())
+			var traction_local_force = _wheels[i].calculate_wheel_traction(_hand_brake, _wheel_number(), 
+			tire_velocity, _wheel_weight())
 			var traction_local_force_position = traction_local_force.get_position() - global_position
 			apply_force(traction_local_force.get_force(), traction_local_force_position)
-			
-
+		
 		#_wheels[i].apply_suspension_force()
 		#_wheels[i].apply_wheel_acceleration(acceleration_value, _motor_input, max_speed, acceleration_curve)
 		#_wheels[i].apply_wheel_traction(_hand_brake, _wheel_number(), skid_marks[i])
@@ -129,6 +128,9 @@ func _get_point_velocity(point: Vector3) -> Vector3:
 
 func _car_weight() -> float:
 	return mass * _gravity
+
+func _wheel_weight() -> float:
+	return mass * _gravity / _wheel_number()
 
 # --- Player interface (shared with all player types) ---
 func move_to_position(_pos: Vector3, _rot: Vector3):
