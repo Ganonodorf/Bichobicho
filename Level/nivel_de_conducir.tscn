@@ -55,11 +55,11 @@ spawnpoint_id = "salidaPuebloCueva"
 [node name="mundo_coche" parent="." unique_id=1032575377 instance=ExtResource("1_tkfgy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.9677558, 0)
 
-[node name="Manual-Int MANUAL-INT-mesita" parent="mundo_coche" index="37" unique_id=1273229032]
+[node name="Manual-Int MANUAL-INT-mesita" parent="mundo_coche" index="37" unique_id=698196598]
 destination_scene = "res://Level/cruce_peana_nivel_andar.tscn"
 destination_spawnpoint = "main"
 
-[node name="CollisionShape3D" parent="mundo_coche/Manual-Int MANUAL-INT-mesita/Area3D" parent_id_path=PackedInt32Array(1032575377, 1273229032, 1257380559) index="0" unique_id=1165948194]
+[node name="CollisionShape3D" parent="mundo_coche/Manual-Int MANUAL-INT-mesita/Area3D" parent_id_path=PackedInt32Array(1032575377, 698196598, 1257380559) index="0" unique_id=1165948194]
 transform = Transform3D(1, 6.3329935e-08, 0, 3.7252903e-09, 1.0000113, -5.2154064e-08, 5.9604645e-08, -7.376075e-07, 1, -0.015411377, -0.20574951, 0.10083008)
 shape = SubResource("CylinderShape3D_3rqy4")
 
