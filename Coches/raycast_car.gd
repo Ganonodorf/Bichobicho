@@ -28,13 +28,13 @@ class_name RaycastCar
 
 var _wheels: Array[RaycastWheel]
 
-var _dialog_frozen := false
-
 var _motor_input: int = 0
 var _turn_input: float = 0
 var _hand_brake: bool = false
 
 var _gravity: float
+
+var _dialog_frozen := false
 
 func _ready() -> void:
 	_wheels.append($WheelFrontLeft)
@@ -63,32 +63,12 @@ func _physics_process(delta: float) -> void:
 		_wheels[i].update_skid_mark(skid_marks[i], global_basis.z)
 		
 		if(_wheels[i].is_colliding()):
-			var tire_velocity = _get_point_velocity(_wheels[i].get_wheel_mesh().global_position)
-			
-			var suspension_local_force = _wheels[i].calculate_suspension_force(tire_velocity)
-			var suspension_global_force_position = suspension_local_force.get_position() - global_position
-			apply_force(suspension_local_force.get_force(), suspension_global_force_position)
-			
-			var acceleration_local_force = _wheels[i].calculate_wheel_acceleration(linear_velocity,
-			acceleration_value, _motor_input, max_speed, acceleration_curve)
-			var acceleration_local_force_position = acceleration_local_force.get_position() - global_position
-			apply_force(acceleration_local_force.get_force(), acceleration_local_force_position)
-			
-			var traction_local_force = _wheels[i].calculate_wheel_traction(_hand_brake, _wheel_number(), 
-			tire_velocity, _wheel_weight())
-			var traction_local_force_position = traction_local_force.get_position() - global_position
-			apply_force(traction_local_force.get_force(), traction_local_force_position)
+			_apply_wheel_forces(_wheels[i])
 	
 	_update_center_of_mass(is_grounded)
 	
 	if _dialog_frozen:
 		linear_velocity = Vector3.ZERO
-
-func _update_center_of_mass(is_grounded: bool):
-	if is_grounded && center_of_mass != Vector3.ZERO:
-		center_of_mass = Vector3.ZERO
-	elif !is_grounded && center_of_mass != center_of_mass_on_air:
-		center_of_mass = center_of_mass_on_air
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and phantom_camera:
@@ -113,6 +93,29 @@ func _unhandled_input(event: InputEvent) -> void:
 		_hand_brake = true
 	elif event.is_action_released(brake):
 		_hand_brake = false
+
+func _apply_wheel_forces(wheel :RaycastWheel):
+	var tire_velocity = _get_point_velocity(wheel.get_wheel_mesh().global_position)
+	
+	var suspension_local_force = wheel.calculate_suspension_force(tire_velocity)
+	var suspension_global_force_position = suspension_local_force.get_position() - global_position
+	apply_force(suspension_local_force.get_force(), suspension_global_force_position)
+	
+	var acceleration_local_force = wheel.calculate_wheel_acceleration(linear_velocity,
+	acceleration_value, _motor_input, max_speed, acceleration_curve)
+	var acceleration_local_force_position = acceleration_local_force.get_position() - global_position
+	apply_force(acceleration_local_force.get_force(), acceleration_local_force_position)
+	
+	var traction_local_force = wheel.calculate_wheel_traction(_hand_brake, _wheel_number(), 
+	tire_velocity, _wheel_weight())
+	var traction_local_force_position = traction_local_force.get_position() - global_position
+	apply_force(traction_local_force.get_force(), traction_local_force_position)
+
+func _update_center_of_mass(is_grounded: bool):
+	if is_grounded && center_of_mass != Vector3.ZERO:
+		center_of_mass = Vector3.ZERO
+	elif !is_grounded && center_of_mass != center_of_mass_on_air:
+		center_of_mass = center_of_mass_on_air
 
 func _wheel_number() -> int:
 	return _wheels.size()
