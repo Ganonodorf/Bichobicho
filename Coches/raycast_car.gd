@@ -45,7 +45,6 @@ func _ready() -> void:
 	center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
 	Bichobicho.game_state_changed.connect(_on_game_state_changed)
 
-
 func _physics_process(delta: float) -> void:
 	var is_grounded: bool = false
 	var _turn_input = Input.get_axis(right, left)
@@ -75,15 +74,10 @@ func _physics_process(delta: float) -> void:
 			var acceleration_local_force_position = acceleration_local_force.get_position() - global_position
 			apply_force(acceleration_local_force.get_force(), acceleration_local_force_position)
 			
-			
 			var traction_local_force = _wheels[i].calculate_wheel_traction(_hand_brake, _wheel_number(), 
 			tire_velocity, _wheel_weight())
 			var traction_local_force_position = traction_local_force.get_position() - global_position
 			apply_force(traction_local_force.get_force(), traction_local_force_position)
-		
-		#_wheels[i].apply_suspension_force()
-		#_wheels[i].apply_wheel_acceleration(acceleration_value, _motor_input, max_speed, acceleration_curve)
-		#_wheels[i].apply_wheel_traction(_hand_brake, _wheel_number(), skid_marks[i])
 	
 	_update_center_of_mass(is_grounded)
 	
@@ -125,9 +119,6 @@ func _wheel_number() -> int:
 
 func _get_point_velocity(point: Vector3) -> Vector3:
 	return linear_velocity + angular_velocity.cross(point - global_position)
-
-func _car_weight() -> float:
-	return mass * _gravity
 
 func _wheel_weight() -> float:
 	return mass * _gravity / _wheel_number()
